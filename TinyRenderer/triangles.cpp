@@ -49,14 +49,14 @@ std::vector<std::array<int, 2>> coordsInts(int ax, int ay, int bx, int by){
 }
 
 std::vector<std::array<int, 2>> getSortedTriangleCoords(int ax, int ay, int bx, int by, int cx, int cy){
-    std::vector<std::array<int, 2>> coordsab = coordsInts(ax, ay, bx, by); 
-    std::vector<std::array<int, 2>> coordsbc = coordsInts(cx, cy, bx, by); 
-    std::vector<std::array<int, 2>> coordsac = coordsInts(ax, ay, cx, cy);  
+    // std::vector<std::array<int, 2>> coordsab = coordsInts(ax, ay, bx, by); 
+    // std::vector<std::array<int, 2>> coordsbc = coordsInts(cx, cy, bx, by); 
+    // std::vector<std::array<int, 2>> coordsac = coordsInts(ax, ay, cx, cy);  
     std::vector<std::array<int, 2>> coords; 
 
-    for(auto& v: coordsab){coords.push_back(v); }
-    for(auto& v: coordsbc){coords.push_back(v); }
-    for(auto& v: coordsac){coords.push_back(v); }
+    for(auto& v: coordsInts(ax, ay, bx, by)){coords.push_back(v); }
+    for(auto& v: coordsInts(cx, cy, bx, by)){coords.push_back(v); }
+    for(auto& v: coordsInts(ax, ay, cx, cy)){coords.push_back(v); }
 
     std::sort(coords.begin(), coords.end(), [](const auto& a, const auto& b) {return a[1] > b[1];});   
 
