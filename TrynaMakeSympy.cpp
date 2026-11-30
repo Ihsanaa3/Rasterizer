@@ -9,7 +9,7 @@ using str = std::string;
 std::vector<char> symbolsInFunction(str symbols){
     std::vector<char> c; 
     for(auto& v: symbols){
-        if(v != ' ' && std::find(c.begin(), c.end(), v) != c.end()){
+        if(v != ' ' && std::find(c.begin(), c.end(), v) == c.end()){
             c.push_back(v); 
         }
     }
